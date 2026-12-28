@@ -21,7 +21,7 @@ a{color:#0d4f48}a:hover{color:#3f7a14}
 </style>
 <style>
 body{caret-color:transparent}
-[data-nav],.versions,.wa,a[download],th button{-webkit-user-select:none;user-select:none}
+.menu-btn,[data-nav],.versions,.wa,a[download],th button{-webkit-user-select:none;user-select:none}
 .versions{position:fixed;left:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:4px;height:58px;box-sizing:border-box;padding:0 8px 0 18px;font:700 14px/1 system-ui,sans-serif;background:#ffffff;color:#4b625e;border:1px solid #c9d6d2;border-radius:40px;box-shadow:0 8px 24px rgba(6,42,38,.3);white-space:nowrap}
 .versions span{margin-right:4px}
 .versions a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;text-decoration:none;color:#0d4f48 !important}
@@ -30,6 +30,16 @@ body{caret-color:transparent}
 @media (max-width:600px){.versions{left:10px;bottom:10px;gap:2px;padding:0 6px}.versions span{display:none}.versions a{width:34px;height:34px}}
 @media (max-width:420px){.wa{gap:7px !important;padding-right:11px !important}.wa>span:first-of-type{width:44px !important}.wa>span:first-of-type img{width:42px !important}.versions a{width:30px;height:30px}}
 @media (max-width:340px){.wa>span:first-of-type{display:none !important}.wa{min-height:56px;box-sizing:border-box;padding-left:14px !important}}
+.menu-btn{display:none}
+.menu-links{display:contents}
+@media (max-width:760px){
+[data-nav]{overflow:visible !important;flex-wrap:nowrap !important;flex-basis:auto !important;width:auto !important;margin-left:auto;justify-content:flex-end !important}
+.menu-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:700 15px system-ui,sans-serif;color:#0d4f48;background:#ffffff;border:1px solid #c9d6d2;border-radius:10px;cursor:pointer}
+.menu-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#ffffff;padding:6px 12px 12px;box-shadow:0 14px 24px rgba(6,42,38,.18);max-height:70vh;overflow-y:auto}
+[data-nav].open .menu-links{display:flex}
+.menu-links a{padding:13px 12px !important;text-align:left}
+}
+@media (max-width:760px){[data-nav]{order:3 !important}}
 </style>
 </head>
 <body>
@@ -38,7 +48,7 @@ body{caret-color:transparent}
 <header data-bar="" style="position: sticky; top: 0; z-index: 10; background: #ffffff; border-bottom: 1px solid #e0e9da">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; max-width: 1180px; margin: 0 auto; padding: 8px 24px">
 <img src="../assets/749551ca3a1fda6075fb0c36e7fbe8a9.png" alt="AGRO FRUCT ROȘCANI SRL" data-logo="" style="width: 128px; height: 64px; object-fit: contain; mix-blend-mode: multiply">
-<nav data-nav="" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 15px; font-weight: 600">
+<nav data-nav="" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 15px; font-weight: 600"><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Meniu</button><div class="menu-links" id="menu">
 <a href="#despre" style="text-decoration: none; padding: 10px 10px">Despre noi</a>
 <a href="#culturi" style="text-decoration: none; padding: 10px 10px">Culturi</a>
 <a href="#parteneri" style="text-decoration: none; padding: 10px 10px">Parteneri</a>
@@ -46,7 +56,7 @@ body{caret-color:transparent}
 <a href="#certificari" style="text-decoration: none; padding: 10px 10px">Certificări</a>
 <a href="#colaborare" style="text-decoration: none; padding: 10px 10px">Colaborare</a>
 <a href="#contact" style="text-decoration: none; padding: 12px 22px; background: #0d4f48; color: #ffffff; border-radius: 8px">Contact</a>
-</nav>
+</div></nav>
 </div>
 </header>
 
@@ -217,6 +227,12 @@ renderVals() { return { setRoot: this.setRoot }; }
 const page = new Page();
 page.setRoot(document.getElementById('root'));
 page.componentDidMount();
+{
+  const nav = document.querySelector('[data-nav]'), btn = nav.querySelector('.menu-btn');
+  const set = (open) => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  window.addEventListener('click', (e) => set(btn.contains(e.target) && !nav.classList.contains('open')), true);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+}
 </script>
 </body>
 </html>
