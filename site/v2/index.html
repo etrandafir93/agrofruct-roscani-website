@@ -31,14 +31,14 @@ a{color:#0d4f48}a:hover{color:#3f7a14}
 @media (max-width:560px){.seven{grid-template-columns:repeat(2,minmax(0,1fr))}.seven>div:last-child{grid-column:span 2}}
 </style>
 <style>
-.versions{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:3px 4px 3px 10px;border:1px solid #c9d6d2;border-radius:40px;background:#ffffff;color:#4b625e;white-space:nowrap}
-.versions a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;text-decoration:none;color:#0d4f48 !important}
+.versions{position:fixed;left:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:4px;height:58px;box-sizing:border-box;padding:0 8px 0 18px;font:700 14px/1 system-ui,sans-serif;background:#ffffff;color:#4b625e;border:1px solid #c9d6d2;border-radius:40px;box-shadow:0 8px 24px rgba(6,42,38,.3);white-space:nowrap}
+.versions span{margin-right:4px}
+.versions a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;text-decoration:none;color:#0d4f48 !important}
 .versions a:hover{background:#eef3f1}
-.versions a[aria-current]{background:#0d4f48 !important;color:#ffffff !important;box-shadow:none !important}
-@media (max-width:1300px){.versions>span{display:none}.versions{padding-left:4px}[data-bar]>div{column-gap:14px !important}}
-@media (max-width:760px){[data-bar]>div{column-gap:8px !important;padding-left:12px !important;padding-right:12px !important}.versions a{width:28px;height:28px}.versions{margin-left:auto}.versions>span{display:none}.versions{padding-left:4px}}
-.versions{align-self:center}
-@media (max-width:760px){[data-nav] .versions{order:-1;margin-left:0;position:sticky;left:0;z-index:1;flex:none}}
+.versions a[aria-current]{background:#0d4f48 !important;color:#ffffff !important}
+@media (max-width:600px){.versions{left:10px;bottom:10px;gap:2px;padding:0 6px}.versions span{display:none}.versions a{width:34px;height:34px}}
+@media (max-width:420px){.wa{gap:7px !important;padding-right:11px !important}.wa>span:first-of-type{width:44px !important}.wa>span:first-of-type img{width:42px !important}.versions a{width:30px;height:30px}}
+@media (max-width:340px){.wa>span:first-of-type{display:none !important}.wa{min-height:56px;box-sizing:border-box;padding-left:14px !important}}
 </style>
 </head>
 <body>
@@ -57,7 +57,6 @@ a{color:#0d4f48}a:hover{color:#3f7a14}
 <a href="#certificari" style="text-decoration: none; padding: 11px 10px">Certificări</a>
 <a href="#colaborare" style="text-decoration: none; padding: 11px 10px">Colaborare</a>
 <a href="#contact" style="text-decoration: none; padding: 11px 10px">Contact</a>
-<div class="versions" role="group" aria-label="Alege versiunea site-ului"><span>Versiunea</span><a href="../v1/" title="Catalog luminos">1</a><a href="../v2/" title="Din câmp" aria-current="page">2</a><a href="../v3/" title="Fișa furnizorului">3</a></div>
 </nav>
 
 <section data-hero="" style="position: relative; min-height: min(calc(100vh - clamp(52px, 11vh, 104px) - 68px), 800px); display: flex; flex-direction: column; background: #0d3f3a">
@@ -165,6 +164,7 @@ a{color:#0d4f48}a:hover{color:#3f7a14}
 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"></path><path d="M8 9h8M8 12h5"></path></svg>
 </a>
 </div>
+<div class="versions" role="group" aria-label="Alege versiunea site-ului"><span>Versiunea</span><a href="../v1/" title="Catalog luminos">1</a><a href="../v2/" title="Din câmp" aria-current="page">2</a><a href="../v3/" title="Fișa furnizorului">3</a></div>
 <script>
 class Page {
 setRoot = (el) => { this.root = el; };
@@ -187,7 +187,7 @@ nav.querySelectorAll('a[href^="#"]').forEach((a) => {
 if (a.getAttribute('href') !== '#' + current) { a.removeAttribute('aria-current'); return; }
 if (a.hasAttribute('aria-current')) return;
 a.setAttribute('aria-current', 'location');
-nav.scrollLeft += a.getBoundingClientRect().left - nav.getBoundingClientRect().left - 130;
+nav.scrollLeft += a.getBoundingClientRect().left - nav.getBoundingClientRect().left - 24;
 });
 };
 go = (e) => {
